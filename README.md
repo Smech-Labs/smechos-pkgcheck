@@ -15,7 +15,9 @@
 5. Every removed package or subpackage has an `Obsoletes:`.
 6. Test build (mock first, Koji scratch build later), then `rpm -qp` checks: names, provides and sonames
    unchanged against Fedora's build.
-7. License tags and `%files` sanity.
+7. License and copyright, as strict as for Debian packages: `License:` is a valid SPDX expression that matches the
+   sources (`licensecheck` over the unpacked sources, compared with the tag), license texts ship with `%license`,
+   upstream and Fedora copyright notices are kept, `rpmlint` is clean or each warning is justified; plus `%files` sanity.
 8. Commit trailer rules (`Assisted-by`, `Signed-off-by`).
 
 Results go to the per-NVR status tracker. A submission cannot enter `rolling-testing` without a pass.
